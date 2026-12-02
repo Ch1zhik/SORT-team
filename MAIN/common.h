@@ -1,8 +1,8 @@
 #ifndef COMMON_H
 #define COMMON_H
-#define N
-#define DATA
-#define RESULT
+#define N 1000
+#define DATA "data.txt"
+#define RESULT "report.txt"
 
 typedef struct{
     long sravneniya;
