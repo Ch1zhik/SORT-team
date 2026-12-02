@@ -10,17 +10,17 @@
 #include "sort_3.h"     
 
 static const Alg algs[] = {
-    {"пузырек",       bubble_sort},
-    {"выбор",         selection_sort},
-    {"вставками",     insertion_sort},
+    {"пузыёк",       bubble_sort},
+    {"выборка",         selection_sort},
+    {"вставки",     insertion_sort},
     {"шейкер",        shaker_sort},
-    {"гномья",        gnome_sort},
-    {"расческой",     comb_sort},
+    {"гном",        gnome_sort},
+    {"расческа",     comb_sort},
     {"Шелла",         shell_sort},
     {"быстрая",       quick_sort},
-    {"слиянием",      merge_sort},
+    {"слияние",      merge_sort},
     {"пирамидальная", heap_sort},
-    {"подсчетом",     counting_sort},
+    {"подсчётом",     counting_sort},
     {"поразрядная",   radix_sort}
 };
 #define ALG_COUNT ((int)(sizeof(algs) / sizeof(algs[0])))
@@ -35,11 +35,11 @@ int main(void) {
 
     srand((unsigned)time(NULL));
 
-    int *original = malloc(N * sizeof(int));
+    int *origa = malloc(N * sizeof(int));
     int *loaded   = malloc(N * sizeof(int));
-    if (original == NULL || loaded == NULL) {
+    if (origa == NULL || loaded == NULL) {
         printf("Не хватило памяти\n");
-        free(original);
+        free(origa);
         free(loaded);
         return 1;
     }
@@ -47,21 +47,21 @@ int main(void) {
     remove(RESULT);                              
 
     for (int t = 0; t < 3; t++) { // Создаeм отчёт
-        fill_array(original, N, types[t]);       
+        fill_array(origa, N, types[t]);       
 
-        if (save_array(DATA, original, N) != 0) {
+        if (save_M(DATA, origa, N) != 0) {
             printf("Не удалось записать %s\n", DATA);
             break;
         }
-        if (load_array(DATA, loaded, N) != 0) {  
+        if (load_M(DATA, loaded, N) != 0) {  
             printf("Не удалось прочитать %s\n", DATA);
             break;
         }
 
-        run_benchmark(names[t], algs, ALG_COUNT, loaded, N, RESULT);  // таблица
+        run(names[t], algs, ALG_COUNT, loaded, N, RESULT);  // таблица
     }
 
-    free(original);
+    free(origa);
     free(loaded);
     return 0;
 }
