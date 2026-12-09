@@ -1,13 +1,6 @@
 #include "sort_3.h"
 #include <stdlib.h>
 
-static void swap(int *x, int *y, Sorts *s) {
-    int tmp = *x;
-    *x = *y;
-    *y = tmp;
-    s->perestavka++;
-}
-
 // Сортировка выбором
 Sorts selection_sort(int arr[], int n) {
     Sorts s = {0, 0};
@@ -22,8 +15,10 @@ Sorts selection_sort(int arr[], int n) {
             int temp = arr[i];
             arr[i] = arr[min_idx];
             arr[min_idx] = temp;
+            s.perestavka++;
         }
     }
+    return s;
 }
 
 //Сортировака вставками
@@ -34,10 +29,12 @@ Sorts insertion_sort(int arr[], int n) {
         int j = i - 1;
         while (j >= 0 && arr[j] > key) {
             arr[j + 1] = arr[j];
+            s.perestavka++;
             j--;
         }
         arr[j + 1] = key;
     }
+    return s;
 }
 
 
@@ -64,11 +61,13 @@ Sorts counting_sort(int arr[], int n) {
     for (int i = 0; i < range; i++) {
         while (count[i] > 0) {
             arr[idx++] = i + min;
+            s.perestavka++;
             count[i]--;
         }
     }
 
     free(count);
+    return s;
 }
 
 
@@ -103,7 +102,7 @@ static void counting_sort_by_digit(int arr[], int n, int exp) {
 
 Sorts radix_sort(int arr[], int n) {
     Sorts s = {0, 0};
-    if (n <= 1) return;
+    if (n <= 1) return s;
 
     int max = arr[0];
     for (int i = 1; i < n; i++) {
@@ -113,6 +112,7 @@ Sorts radix_sort(int arr[], int n) {
     for (int exp = 1; max / exp > 0; exp *= 10) {
         counting_sort_by_digit(arr, n, exp);
     }
+    return s;
 }
 
 
