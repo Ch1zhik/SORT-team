@@ -41,7 +41,7 @@ Sorts insertion_sort(int arr[], int n) {
 //Сортировка подсчетом
 Sorts counting_sort(int arr[], int n) {
     Sorts s = {0, 0};
-    if (n <= 1) return;
+    if (n <= 1) return s;
 
     int min = arr[0], max = arr[0];
     for (int i = 1; i < n; i++) {
@@ -51,7 +51,7 @@ Sorts counting_sort(int arr[], int n) {
 
     int range = max - min + 1;
     int *count = (int *)calloc(range, sizeof(int));
-    if (!count) return;
+    if (!count) return s;
 
     for (int i = 0; i < n; i++) {
         count[arr[i] - min]++;
